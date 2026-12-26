@@ -55,13 +55,16 @@ return function(mod)
     local lvl = math.max(m.spell_level(you, PHYS_SPELL), 0)
     -- FORK 'Personal Enhancement': boost all four stats (STR/DEX/INT/PER) by an
     -- amount scaling with BOTH power level and Intelligence.  Target design
-    -- anchors: +1 each at (level 1, INT 8) and +10 each at (level 15, INT 12) =>
-    --   bonus = round((level + INT - 7) / 2), clamped to [1, 10].
+    -- anchors: +1 each at (level 1, INT 8) and +3 each at (level 15, INT 12) =>
+    --   bonus = round((level + INT - 7) / 6), clamped to [1, 3].
     -- The effect JSON adds +1 to every stat per intensity step, so bonus ==
-    -- intensity.  7-day duration stands in for PERMANENT until concentration
-    -- checks land.
-    local bonus = math.floor((lvl + m.int(you) - 7) / 2 + 0.5)
-    local intensity = math.max(1, math.min(bonus, 10))
+    -- intensity, and effect_biokin_physical's max_intensity must match the
+    -- clamp (3) or the clamp is the only thing holding the ceiling.
+    -- NERFED 2026-12-24 (fork balance pass): was /2 clamped to [1, 10], i.e.
+    -- +10 to every stat at once -- larger than any mutation line in the game.
+    -- 7-day duration stands in for PERMANENT until concentration checks land.
+    local bonus = math.floor((lvl + m.int(you) - 7) / 6 + 0.5)
+    local intensity = math.max(1, math.min(bonus, 3))
     you:add_effect(eid, TimeDuration.from_days(7), nil, intensity)
     util.queue_eoc(phys_drain, you, phys_drain_delay(lvl))
   end
@@ -1157,8 +1160,11 @@ return function(mod)
   end
 
   -- ==========================================================================
-  -- [Ψ]Anabolic Rejuvenation (vita_super_heal): "heal a hundredfold."  The heal
-  -- tick (EOC_VITAKIN_SUPER_HEAL_EFFECTS) was DEAD in the transpile — BN's Lua
+  -- [Ψ]Anabolic Rejuvenation (vita_super_heal): "heal tenfold" — was "a
+  -- hundredfold" until the 2026-12-24 fork balance pass, which slowed the heal
+  -- CADENCE 10x (gen_eoc EOC_VITAKIN_SUPER_HEAL_RUN_HEALING; see the note there).
+  -- The per-tick amount below is unchanged: it is already the floor of 1 HP.
+  -- The heal tick (EOC_VITAKIN_SUPER_HEAL_EFFECTS) was DEAD in the transpile — BN's Lua
   -- can't express u_hp()/u_vitamin() reads+writes, so all 13 branches came out
   -- as U.unported stubs (0 real heals).  The rest of the chain is fine: INITIATE
   -- applies effect_vita_super_heal + schedules the RUN_HEALING loop, RUN_HEALING

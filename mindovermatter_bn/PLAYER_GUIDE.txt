@@ -387,7 +387,7 @@ unlock it.
   Strength, speed, armor and self-healing. The best melee and survival
   school, and since Vitakinesis was folded in, the healer too.
 
-  Personal Enhancement (C) [start]*  +1 to +10 to STR, DEX, INT and PER
+  Personal Enhancement (C) [start]*  +1 to +3 to STR, DEX, INT and PER
                                      together. Scales with level AND Int.
                                      Heavy to hold (counts as 4).
   Overcome Pain (C) [start]          Pain hurts your performance less. It
@@ -422,27 +422,33 @@ unlock it.
   Metabolic Hyperefficiency (C)      Eat, drink and sleep far less: burn
                                      10% -> 25% fewer calories and tire
                                      25% -> 55% slower. Combat cancels it.
-  Combat Dance (C)  [capstone]       Big combat boost. Dodge skill +4 ->
-                                     +19; you move 10% -> 40% faster; every
-                                     hit loses 6 bash / 4 cut / 3 stab
+  Combat Dance (C)  [capstone]       Big combat boost. Dodge skill +2 ->
+                                     +5, and +1 dodge attempt per turn from
+                                     level 8; you move 10% -> 40% faster;
+                                     every hit loses 6 bash / 4 cut / 3 stab
                                      (a little more mastered); you gain
                                      15% -> 60% less pain; less recoil.
-  Perfected Motion (C) [capstone]    Huge movement speed; run across water.
-                                     Moving costs 50% -> 72% less, and you
+  Perfected Motion (C) [capstone]    Faster on your feet; run across water.
+                                     Moving costs 10% -> 40% less, and you
                                      get one free "uncanny dodge". Can't
                                      be combined with Hurricane Blows.
-  Hurricane Blows   [capstone]       Several strikes in an instant: +400
-                                     Speed at first, +1525 mastered, while
+  Hurricane Blows   [capstone]       Several strikes in an instant: +100
+                                     Speed at first, +400 mastered, while
                                      you stand and swing. Moving ends it,
                                      and you can't shoot during it.
-  Anabolic Rejuvenation (C) [cap.]   Heal a hundred times faster, fueled by
-                                     your body's reserves (eat first).
+  Anabolic Rejuvenation (C) [cap.]   Heal about ten times faster, fueled by
+                                     your body's reserves (eat first). The
+                                     rate climbs steeply with power level:
+                                     roughly 1 HP per limb every 16 min at
+                                     first, every 3 min mastered.
 
   >> TIPS:
 Personal Enhancement makes everything easier, including your other powers.
 
-Anabolic Rejuvenation is faster than Repair Nanobots, but takes an extreme
-amount of food. Get ready to turn it on and off to eat.
+Anabolic Rejuvenation still beats lying in bed by a wide margin, but it is no
+longer the instant patch-up it once was: level it before you rely on it, and
+budget the food. The calorie drain is charged per heal tick, so the slower
+early-level version is cheaper per point of HP than it looks.
 
 
 -------------------------------------------------------------------------------

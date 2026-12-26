@@ -216,7 +216,7 @@
     "id": "vita_super_heal",
     "type": "SPELL",
     "name": "[\u03a8]Anabolic Rejuvenation (C)",
-    "description": "You draw on your body's reserves to speed your healing a hundredfold.\n\nThis power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.  It requires <color_yellow>even more concentration</color> than usual.",
+    "description": "You draw on your body's reserves to speed your healing tenfold, closing wounds in minutes rather than days.  The rate climbs with your mastery of the power.\n\nThis power <color_yellow>is maintained by concentration</color> and <color_red>may fail</color> if <color_yellow>concentration is interrupted</color>.  It requires <color_yellow>even more concentration</color> than usual.",
     "message": "",
     "valid_targets": [
       "self"

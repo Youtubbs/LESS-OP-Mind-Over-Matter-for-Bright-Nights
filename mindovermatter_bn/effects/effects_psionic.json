@@ -1,8 +1,9 @@
 [
   {
     "//": "Hand-ported (Phase 2 pilot), then fork-retuned. Upstream: effects/effects_psionic.json.",
-    "//2": "FORK 'Personal Enhancement': all four stats (STR/DEX/INT/PER), not just STR/DEX. BN has no enchantment math, so mom_eoc's initiate EOC sets intensity = clamp(round((level + INT - 7)/2), 1, 10) and each intensity step adds +1 to every stat here (base 1 + scaling 1 per step => stat bonus == intensity, +1 up to +10).",
+    "//2": "FORK 'Personal Enhancement': all four stats (STR/DEX/INT/PER), not just STR/DEX. BN has no enchantment math, so mom_eoc's initiate EOC sets intensity = clamp(round((level + INT - 7)/6), 1, 3) and each intensity step adds +1 to every stat here (base 1 + scaling 1 per step => stat bonus == intensity, +1 up to +3).",
     "//3": "Upstream 'removes_effects: venom_weaken' dropped \u2014 no such effect in BN.",
+    "//4": "NERFED 2026-12-24 (fork balance pass): the clamp was /2 to [1, 10] and max_intensity was 10, i.e. +10 to every stat at once. Keep max_intensity in step with the clamp in mom_eoc.lua EOC_BIOKIN_PHYSICAL_ENHANCE_INITIATE -- the clamp alone is not the ceiling.",
     "type": "effect_type",
     "id": "effect_biokin_physical",
     "name": [
@@ -13,7 +14,7 @@
     ],
     "remove_message": "The surge of power fades away.",
     "rating": "good",
-    "max_intensity": 10,
+    "max_intensity": 3,
     "base_mods": {
       "str_mod": [
         1

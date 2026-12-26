@@ -876,7 +876,7 @@
       "NO_BENCH",
       "NO_ENCHANTMENT"
     ],
-    "description": "Contemplate your powers and improve your ability to speed your healing a hundredfold.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:vita_super_heal>",
+    "description": "Contemplate your powers and improve your ability to speed your healing tenfold.\n\nPower Difficulty: 9\n\nCurrent Power Level: <u_spell_level:vita_super_heal>",
     "difficulty": 0,
     "category": "CC_PRACTICE",
     "skill_used": "metaphysics"

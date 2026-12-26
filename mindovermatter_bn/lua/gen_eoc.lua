@@ -27407,7 +27407,7 @@ M['EOC_VITAKIN_SUPER_HEAL_INITIATE'] = function(you, npc, ctx)
   M['EOC_POWER_MAINTENANCE_PLUS_ONE'](you, npc, ctx)
   M['EOC_POWER_MAINTENANCE_PLUS_ONE'](you, npc, ctx)
   U.add_effect(you, 'effect_vita_super_heal', 'PERMANENT', nil, nil)
-  util.queue_eoc(function(y) M['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'](y, npc, ctx) end, you, U.rng((20 - math.min(((m.spell_level(you, 'vita_super_heal') * 0.5) * J.psionic_power_modifiers(you, npc, ctx)), 17)), (35 - math.min(((m.spell_level(you, 'vita_super_heal') * 0.5) * J.psionic_power_modifiers(you, npc, ctx)), 28))))
+  util.queue_eoc(function(y) M['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'](y, npc, ctx) end, you, U.rng((750 - math.min(((m.spell_level(you, 'vita_super_heal') * 40) * J.psionic_power_modifiers(you, npc, ctx)), 600)), (1300 - math.min(((m.spell_level(you, 'vita_super_heal') * 70) * J.psionic_power_modifiers(you, npc, ctx)), 1050))))
   util.queue_eoc(function(y) M['EOC_VITAKIN_SUPER_HEAL_DRAIN'](y, npc, ctx) end, you, U.rng((((m.spell_level(you, 'vita_super_heal') * 29) + 146) * J.psionic_power_modifiers(you, npc, ctx)), (((m.spell_level(you, 'vita_super_heal') * 110) + 372) * J.psionic_power_modifiers(you, npc, ctx))))
   return true
 end
@@ -27415,6 +27415,19 @@ C['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'] = function(you, npc, ctx)
   ctx = ctx or {}
   return you:has_effect(U.eid('effect_vita_super_heal'))
 end
+-- NERFED 2026-12-24 (fork balance pass): Anabolic Rejuvenation's heal RATE is its
+-- tick cadence, not its per-tick amount (mom_eoc EOC_VITAKIN_SUPER_HEAL_EFFECTS
+-- heals a flat 1 HP per damaged part and cannot go lower).  Upstream's cadence
+-- was rng(20 - lvl*0.5, 35 - lvl*0.5) seconds -- ~1 HP/20 s at max level, and
+-- barely level-scaled (27.5 s -> 20 s mean across the whole 0-15 range).  Now
+-- rng(750 - lvl*40, 1300 - lvl*70): ~17 min/HP at level 0 down to ~3.3 min/HP
+-- (rng 150-250 s) at level 15, so the power is ~10x slower than the old 'heal a
+-- hundredfold' build AND its rate now actually scales with power level (~5x
+-- faster at mastery than at level 1).  Both caps (600, 1050) bite exactly at
+-- level 15 = the spell's max_level.  The SAME expression appears in
+-- EOC_VITAKIN_SUPER_HEAL_INITIATE above; change the two together.
+-- Note: EOC_VITA_SUPER_HEAL_DRAIN's rng(150, 650) kcal is charged PER TICK and
+-- is deliberately left alone, so the food cost falls with the heal rate.
 M['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'] = function(you, npc, ctx)
   ctx = ctx or {}
   if not C['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'](you, npc, ctx) then
@@ -27422,7 +27435,7 @@ M['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'] = function(you, npc, ctx)
   end
   M['EOC_VITAKIN_SUPER_HEAL_EFFECTS'](you, npc, ctx)
   M['EOC_VITA_SUPER_HEAL_DRAIN'](you, npc, ctx)
-  util.queue_eoc(function(y) M['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'](y, npc, ctx) end, you, U.rng((20 - math.min(((m.spell_level(you, 'vita_super_heal') * 0.5) * J.psionic_power_modifiers(you, npc, ctx)), 17)), (35 - math.min(((m.spell_level(you, 'vita_super_heal') * 0.5) * J.psionic_power_modifiers(you, npc, ctx)), 28))))
+  util.queue_eoc(function(y) M['EOC_VITAKIN_SUPER_HEAL_RUN_HEALING'](y, npc, ctx) end, you, U.rng((750 - math.min(((m.spell_level(you, 'vita_super_heal') * 40) * J.psionic_power_modifiers(you, npc, ctx)), 600)), (1300 - math.min(((m.spell_level(you, 'vita_super_heal') * 70) * J.psionic_power_modifiers(you, npc, ctx)), 1050))))
   return true
 end
 C['EOC_VITAKIN_WAKEFUL_REST_MEDITATE'] = function(you, npc, ctx)
